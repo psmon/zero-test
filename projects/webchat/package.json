@@ -1,0 +1,14 @@
+{
+  "name": "webchat",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "WebSocket based chat platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "smoke": "node tools/ws-smoke.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

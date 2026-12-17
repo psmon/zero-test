@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>Tetris</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+<body>
+    <div id='game-container'>
+        <div id='hud'>
+            <div>Score: <span id='score'>0</span></div>
+            <div>Lines: <span id='lines'>0</span></div>
+        </div>
+        <canvas id='board' width='300' height='600'></canvas>
+        <div id='overlay' class='hidden'>
+            <h1 id='overlay-text'>GAME OVER</h1>
+            <button id='restart-btn'>Restart</button>
+        </div>
+    </div>
+    <!-- Scripts loaded in order -->
+    <script src='src/pieces.js'></script>
+    <script src='src/board.js'></script>
+    <script src='src/game.js'></script>
+    <script src='src/main.js'></script>
+</body>
+</html>

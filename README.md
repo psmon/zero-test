@@ -1,0 +1,59 @@
+# zero-test — agent-one PDSA 공개 테스트베드
+
+**agent-one**을 공개하고 소개하기 위한 저장소입니다. agent-one이 실제로 무엇을 만들고 어디서 틀리는지를 기록합니다.
+AgentZero가 그랬듯, 잘 된 결과만 보여주지 않고 측정한 결과를 그대로 남깁니다.
+
+> *A public test bed for **agent-one**, a small-model CLI agent. Each PDSA cycle gives agent-one a real build
+> request in this folder, checks the result independently (never from its own report), fixes what was measured
+> in agent-one, and records it here and on Notion.*
+
+## agent-one은
+
+- 터미널에서 쓰는 크로스플랫폼 CLI 에이전트입니다. Native AOT 단일 바이너리이고, npm으로 설치합니다:
+  `npm i -g @webnori/agent-one`
+- 온디바이스·로컬 엔드포인트의 작은 모델로 돌아갑니다. 이 테스트베드에서는 일상 모델 `google/gemma-4-26b-a4b`, 설계·추론 모델
+  `qwen4-35b-a3b`를 쓰고, 판단 엔진 Jev(smart 모드)를 붙였습니다.
+- 소스와 문서: [psmon/AgentZeroLite — Project/AgentOne](https://github.com/psmon/AgentZeroLite/tree/main/Project/AgentOne)
+  (AgentZero와 같은 저장소에 있지만, 아무것도 참조하지 않는 독립 제품입니다)
+
+## PDSA 자가개선 사이클
+
+한 사이클은 Plan → Do → Study → Act입니다.
+
+1. **Plan**: 가설을 세우고, 판정 기준을 미리 실행 가능한 형태로 정합니다.
+2. **Do**: 무인으로 실행합니다. `agent-one ask --jsonl --yes -r <이 폴더>`
+3. **Study**: 독립적으로 판정합니다. ao의 보고는 근거로 쓰지 않습니다.
+4. **Act**: 측정된 결함을 agent-one 코드에 반영하고, 테스트로 고정한 뒤 기록합니다.
+
+### 판정 원칙
+
+- **보고 ≠ 작동**: 파일이 있다고, ao가 "PASS"라고 썼다고 작동하는 것은 아닙니다. 직접 실행해 판정합니다.
+- **독립 심판**: 화면을 픽셀로 보는 스크립트처럼, 구현 방식과 무관한 검증을 씁니다. 심판 자체도 레퍼런스와 변이본으로 먼저 검증합니다.
+- **변이 테스트**: 결함을 일부러 심은 사본에 ao가 쓴 테스트를 돌립니다. 결함을 못 잡는 테스트는 검증이 아닙니다.
+
+### 기록
+
+전체 기록(노션): **[AgentZero PDSA 자가개선 로그](https://luxuriant-brazil-09c.notion.site/AgentZero-PDSA-438b85459d5581c69530e7d231904a76)**
+
+| 회차 | 날짜 | 과제 | 핵심 결과 | 기록 |
+|---|---|---|---|---|
+| #1 | 2026-12-16 | 웹채팅 플랫폼 빌드 | 수정 전 0파일에서 11파일 빌드로 나아졌습니다(설계 모델 덕분이고, 새로 넣은 tool-call 자가복구는 발동하지 않았습니다). 하지만 `write_file`만으로는 수정마다 파일 전체를 다시 써서 90,000~103,000자짜리 호출이 반복됐습니다. | [md](pdsa/cycle-1.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-1-tool-call-write_file-2026-12-16-438b85459d558189b52be38c4147e4df) |
+| #2 | 2026-12-16 | 웹채팅 e2e 완주 | `edit_file`(부분 편집) 도입으로 최대 호출이 3,011자로 줄었습니다. 서버 e2e는 PASS, 브라우저 팝업 수용 테스트는 7/7을 통과했습니다. | [md](pdsa/cycle-2.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-2-edit_file-e2e-PASS-7-7-2026-12-16-438b85459d5581808eb6f177456a1c25) |
+| #3 | 2026-12-17 | 테트리스 + ao 자체 e2e | ao 테스트가 잡은 심은 결함이 0/3에서 2/3으로 늘었습니다. 하지만 테스트가 화면은 보지 않아 보이는 결함 2개를 놓쳤고, 불안정했습니다. | [md](pdsa/cycle-3.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-3-ao-e2e-2026-12-17-439b85459d5581a29a51ca974fba5fa0) |
+
+각 회차의 agent-one 코드 변경은 AgentZeroLite 커밋과
+[harness/logs/tech-writer](https://github.com/psmon/AgentZeroLite/tree/main/harness/logs/tech-writer)에 남아 있습니다.
+
+## 폴더 구조
+
+```
+projects/
+  webchat/    Cycle #1–2  WebSocket 웹채팅 (서버 + 브라우저 e2e)
+  tetris/     Cycle #3    턴 A — 기존 빌드
+  tetris2/    Cycle #3    턴 B
+  tetris3/    Cycle #3    턴 C — 모든 수정 반영 빌드 (결함이 남아 있는 그대로)
+pdsa/         회차별 PDSA 기록 (노션 페이지와 같은 내용)
+```
+
+`projects/` 아래 코드는 **agent-one이 쓴 그대로**입니다. 사람이 고치지 않았고, 결함도 기록과 일치하도록 그대로 둡니다.
+ao가 쓴 테스트에는 작성한 기기의 로컬 경로가 들어 있어서 다른 PC에서는 그대로 돌지 않습니다(Cycle #4 후보).

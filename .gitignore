@@ -1,0 +1,15 @@
+# Dependencies and generated output
+node_modules/
+bin/
+obj/
+
+# Test run output (screenshots, failure captures)
+**/tests/artifacts/
+*.log
+
+# Local-only: browser profiles, secrets, agent session logs
+.local/
+.secret/
+.env
+.env.*
+*.jsonl

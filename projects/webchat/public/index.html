@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webchat Lobby</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="app" class="container">
+    <h1>Webchat Lobby</h1>
+    <div id="login-section">
+      <input type="text" id="nickname-input" placeholder="Enter your nickname" maxlength="20">
+      <button id="save-nickname-btn">Save Nickname</button>
+    </div>
+    <div id="lobby-section" style="display: none;">
+      <div class="user-info">
+        <span id="display-nickname"></span>
+      </div>
+      <div class="room-controls">
+        <input type="text" id="new-room-name" placeholder="New Room Name">
+        <button id="create-room-btn">Create Room</button>
+      </div>
+      <hr>
+      <div id="room-list">
+        <h3>Active Rooms</h3>
+        <ul id="rooms-ul"></ul>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/state.js"></script>
+  <script type="module" src="/js/ws.js"></script>
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

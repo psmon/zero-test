@@ -1,0 +1,20 @@
+Starting E2E tests...
+Scenario 1: Load page
+  PASS: Load page
+Scenario 2: Movement (Left/Right)
+    Initial X: 4, Left X: 3
+    Left X: 3, Right X: 4
+  PASS: Movement
+Scenario 3: Rotation
+    Initial Shape: [[0,0,1],[1,1,1],[0,0,0]], Rotated: [[0,1,0],[0,1,0],[0,1,1]]
+  PASS: Rotation
+Scenario 4: Soft Drop & Score
+    Initial Y: 0, After Soft Drop Y: 1
+  PASS: Soft Drop
+Scenario 5: Hard Drop & Line Clear
+    INFO: Score before: 1, after: 33
+  PASS: Hard Drop
+Scenario 6: Game Over
+  INFO: Overlay visible: true
+  PASS: Game Over check
+All tests completed successfully!
