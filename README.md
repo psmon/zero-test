@@ -40,6 +40,7 @@ AgentZero가 그랬듯, 잘 된 결과만 보여주지 않고 측정한 결과�
 | #1 | 2026-12-16 | 웹채팅 플랫폼 빌드 | 수정 전 0파일에서 11파일 빌드로 나아졌습니다(설계 모델 덕분이고, 새로 넣은 tool-call 자가복구는 발동하지 않았습니다). 하지만 `write_file`만으로는 수정마다 파일 전체를 다시 써서 90,000~103,000자짜리 호출이 반복됐습니다. | [md](pdsa/cycle-1.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-1-tool-call-write_file-2026-12-16-438b85459d558189b52be38c4147e4df) |
 | #2 | 2026-12-16 | 웹채팅 e2e 완주 | `edit_file`(부분 편집) 도입으로 최대 호출이 3,011자로 줄었습니다. 서버 e2e는 PASS, 브라우저 팝업 수용 테스트는 7/7을 통과했습니다. | [md](pdsa/cycle-2.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-2-edit_file-e2e-PASS-7-7-2026-12-16-438b85459d5581808eb6f177456a1c25) |
 | #3 | 2026-12-17 | 테트리스 + ao 자체 e2e | ao 테스트가 잡은 심은 결함이 0/3에서 2/3으로 늘었습니다. 하지만 테스트가 화면은 보지 않아 보이는 결함 2개를 놓쳤고, 불안정했습니다. | [md](pdsa/cycle-3.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-3-ao-e2e-2026-12-17-439b85459d5581a29a51ca974fba5fa0) |
+| #4 | 2026-12-18 | 같은 테트리스 요청 4회 | 화면을 보는 테스트를 요구하는 장치를 넣었지만, 네 번 모두 테스트가 한 번도 돌지 못했습니다. 전역에 설치된 playwright를 프로젝트에서 쓰는 방법을 ao가 찾지 못했습니다. 보고는 세 번 모두 "검증 미완료"로 정직했습니다. 병목은 툴 준비 능력이었습니다. | [md](pdsa/cycle-4.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-4-2026-12-18-439b85459d5581f28b4cf425ed2b307e) |
 
 각 회차의 agent-one 코드 변경은 AgentZeroLite 커밋과
 [harness/logs/tech-writer](https://github.com/psmon/AgentZeroLite/tree/main/harness/logs/tech-writer)에 남아 있습니다.
@@ -52,8 +53,14 @@ projects/
   tetris/     Cycle #3    턴 A — 기존 빌드
   tetris2/    Cycle #3    턴 B
   tetris3/    Cycle #3    턴 C — 모든 수정 반영 빌드 (결함이 남아 있는 그대로)
+  tetris4/    Cycle #4    턴 A — 문법 오류로 실행되지 않는 게임, 테스트 미실행
+  tetris5/    Cycle #4    턴 B — 모듈 선언 누락, 테스트 미실행
+  tetris6/    Cycle #4    턴 C — main.js 미연결, 테스트 미실행
+  tetris7/    Cycle #4    턴 D — 도구 호출 폭주로 취소 (게임 파일 없음)
 pdsa/         회차별 PDSA 기록 (노션 페이지와 같은 내용)
 ```
 
 `projects/` 아래 코드는 **agent-one이 쓴 그대로**입니다. 사람이 고치지 않았고, 결함도 기록과 일치하도록 그대로 둡니다.
-ao가 쓴 테스트에는 작성한 기기의 로컬 경로가 들어 있어서 다른 PC에서는 그대로 돌지 않습니다(Cycle #4 후보).
+ao가 쓴 테스트에는 작성한 기기의 로컬 경로가 들어 있어서 다른 PC에서는 그대로 돌지 않습니다.
+
+PDSA 실행 중에는 `pdsa/`와 이 README를 작업공간 밖에 둡니다. ao가 지난 회차의 평가 결과를 읽고 답을 맞히는 것을 막기 위해서입니다(Cycle #4에서 한 번 일어났습니다).

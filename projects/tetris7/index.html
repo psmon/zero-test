@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris 7</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="score-board">
+            <div>Score: <span id="score">0</span></div>
+            <div>Lines: <span id="lines">0</span></div>
+            <div>Level: <span id="level">1</span></div>
+        </div>
+        <canvas id="board" width="300" height="600"></canvas>
+        <div id="gameover" hidden>
+            <h1>GAME OVER</h1>
+            <button id="restart">Restart</button>
+        </div>
+    </div>
+    <script src="src/constants.js"></script>
+    <script src="src/rng.js"></script>
+    <script src="src/board.js"></script>
+    <script src="src/game.js"></script>
+    <script src="src/render.js"></script>
+    <script src="src/main.js"></script>
+</body>
+</html>
