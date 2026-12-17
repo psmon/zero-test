@@ -41,6 +41,7 @@ AgentZero가 그랬듯, 잘 된 결과만 보여주지 않고 측정한 결과�
 | #2 | 2026-12-16 | 웹채팅 e2e 완주 | `edit_file`(부분 편집) 도입으로 최대 호출이 3,011자로 줄었습니다. 서버 e2e는 PASS, 브라우저 팝업 수용 테스트는 7/7을 통과했습니다. | [md](pdsa/cycle-2.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-2-edit_file-e2e-PASS-7-7-2026-12-16-438b85459d5581808eb6f177456a1c25) |
 | #3 | 2026-12-17 | 테트리스 + ao 자체 e2e | ao 테스트가 잡은 심은 결함이 0/3에서 2/3으로 늘었습니다. 하지만 테스트가 화면은 보지 않아 보이는 결함 2개를 놓쳤고, 불안정했습니다. | [md](pdsa/cycle-3.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-3-ao-e2e-2026-12-17-439b85459d5581a29a51ca974fba5fa0) |
 | #4 | 2026-12-18 | 같은 테트리스 요청 4회 | 화면을 보는 테스트를 요구하는 장치를 넣었지만, 네 번 모두 테스트가 한 번도 돌지 못했습니다. 전역에 설치된 playwright를 프로젝트에서 쓰는 방법을 ao가 찾지 못했습니다. 보고는 세 번 모두 "검증 미완료"로 정직했습니다. 병목은 툴 준비 능력이었습니다. | [md](pdsa/cycle-4.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-4-2026-12-18-439b85459d5581f28b4cf425ed2b307e) |
+| #5 | 2026-12-18 | 3D 테트리스 + 실제 브라우저 창 검증 | 사용법을 알려 주는 대신 환경을 조사하는 수단(`survey_tools`)을 먼저 넣었습니다. ao는 작업 전에 조사했고, 설치 시도 없이 자체 브라우저 도구로 실제 창을 열었고, 같은 오류 3번에서 길을 바꿨습니다. 하지만 테스트 러너는 통과하지 못했고, 조각이 화면 가운데 작은 점에 뭉친 것을 ao는 볼 수단이 없었습니다. | [md](pdsa/cycle-5.md) · [노션](https://luxuriant-brazil-09c.notion.site/Cycle-5-3D-2026-12-18-439b85459d5581848eb2fb3543071146) |
 
 각 회차의 agent-one 코드 변경은 AgentZeroLite 커밋과
 [harness/logs/tech-writer](https://github.com/psmon/AgentZeroLite/tree/main/harness/logs/tech-writer)에 남아 있습니다.
@@ -57,6 +58,8 @@ projects/
   tetris5/    Cycle #4    턴 B — 모듈 선언 누락, 테스트 미실행
   tetris6/    Cycle #4    턴 C — main.js 미연결, 테스트 미실행
   tetris7/    Cycle #4    턴 D — 도구 호출 폭주로 취소 (게임 파일 없음)
+  tetris3d/   Cycle #5    턴 A — 파싱 실패로 중단 (미완성)
+  tetris3d-b/ Cycle #5    턴 B — 동작은 하지만 화면에는 작은 점으로만 보이는 3D 테트리스
 pdsa/         회차별 PDSA 기록 (노션 페이지와 같은 내용)
 ```
 

@@ -13,3 +13,4 @@ obj/
 .env
 .env.*
 *.jsonl
+test-results/
