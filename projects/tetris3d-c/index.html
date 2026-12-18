@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Tetris</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div class="scene">
+            <div id="board" class="board"></div>
+        </div>
+        <div id="ui">
+            <div class="score-board">Score: <span id="score">0</span></div>
+            <div class="game-over" id="game-over" style="display: none;">
+                <h1>GAME OVER</h1>
+                <p>Press 'R' to Restart</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/pieces.js"></script>
+    <script src="js/board.js"></script>
+    <script src="js/render3d.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
